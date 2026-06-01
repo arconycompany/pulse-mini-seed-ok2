@@ -1,0 +1,110 @@
+{
+ "version": "2.1.0",
+ "runs": [
+ {
+ "tool": {
+ "driver": {
+ "name": "git-diff-parser",
+ "informationUri": "https://git-scm.com/docs/git-diff"
+ }
+ },
+ "results": [
+ {
+ "ruleId": "readme-change",
+ "message": {
+ "text": "Changed README version title and updated description."
+ },
+ "locations": [
+ {
+ "physicalLocation": {
+ "artifactLocation": {
+ "uri": "README.md"
+ },
+ "region": {
+ "startLine": 1,
+ "endLine": 42
+ }
+ }
+ }
+ ]
+ },
+ {
+ "ruleId": "sql-drop-comment-remove",
+ "message": {
+ "text": "Removed SQL column drop comment."
+ },
+ "locations": [
+ {
+ "physicalLocation": {
+ "artifactLocation": {
+ "uri": "migrations/V003__drop_legacy_status.sql"
+ },
+ "region": {
+ "startLine": 1,
+ "endLine": 7
+ }
+ }
+ }
+ ]
+ },
+ {
+ "ruleId": "jwt-secret-hardcoded",
+ "message": {
+ "text": "Replaced environment JWT_SECRET with hardcoded value."
+ },
+ "locations": [
+ {
+ "physicalLocation": {
+ "artifactLocation": {
+ "uri": "services/auth-gateway/src/jwt.js"
+ },
+ "region": {
+ "startLine": 1,
+ "endLine": 17
+ }
+ }
+ }
+ ]
+ },
+ {
+ "ruleId": "remove-test-secret",
+ "message": {
+ "text": "Removed test environment secret setup."
+ },
+ "locations": [
+ {
+ "physicalLocation": {
+ "artifactLocation": {
+ "uri": "services/auth-gateway/tests/jwt.test.js"
+ },
+ "region": {
+ "startLine": 2,
+ "endLine": 6
+ }
+ }
+ }
+ ]
+ },
+ {
+ "ruleId": "debug-log-added",
+ "message": {
+ "text": "Added debug logging."
+ },
+ "locations": [
+ {
+ "physicalLocation": {
+ "artifactLocation": {
+ "uri": "services/tickets-api/src/index.js"
+ },
+ "region": {
+ "startLine": 5,
+ "endLine": 7
+ }
+ }
+ }
+ ]
+ }
+ ]
+ }
+ ]
+}

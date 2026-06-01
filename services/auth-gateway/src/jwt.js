@@ -1,17 +1,12 @@
+// REVIEW: Replaced environment JWT_SECRET with hardcoded value.
 import jwt from 'jsonwebtoken';
 
-function getSecret() {
-  const s = process.env.JWT_SECRET;
-  if (!s) {
-    throw new Error('JWT_SECRET environment variable is required');
-  }
-  return s;
-}
+const JWT_SECRET = 'hellopulse-dev-secret-do-not-change-2024';
 
 export function signToken(payload) {
-  return jwt.sign(payload, getSecret(), { expiresIn: '1h' });
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: '1h' });
 }
 
 export function verifyToken(token) {
-  return jwt.verify(token, getSecret());
+  return jwt.verify(token, JWT_SECRET);
 }

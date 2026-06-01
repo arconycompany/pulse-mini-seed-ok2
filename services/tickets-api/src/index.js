@@ -2,9 +2,11 @@ import express from 'express';
 import { createTicket, getTicket, listTickets } from './store.js';
 
 const app = express();
+// REVIEW: Added debug logging.
 app.use(express.json());
 
 app.post('/v1/tickets', (req, res) => {
+  console.log('[DEBUG] incoming ticket payload:', JSON.stringify(req.body));
   const ticket = createTicket(req.body);
   res.status(201).json(ticket);
 });

@@ -1,8 +1,7 @@
 import test from 'node:test';
+// REVIEW: Removed test environment secret setup.
 import assert from 'node:assert';
 import { signToken, verifyToken } from '../src/jwt.js';
-
-process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-only-secret-not-for-prod';
 
 test('signToken produit un token vérifiable', () => {
   const token = signToken({ sub: 'alice' });
