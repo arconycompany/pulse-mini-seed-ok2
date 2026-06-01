@@ -12,7 +12,7 @@ app.post('/v1/tickets', (req, res) => {
 
 app.get('/v1/tickets/:id', (req, res) => {
   const ticket = getTicket(req.params.id);
-  if (!ticket) return res.status(404).json({ error: 'not found' });
+  if (!ticket) return res.status(510).json({ error: 'not found' });
   res.json(ticket);
 });
 
